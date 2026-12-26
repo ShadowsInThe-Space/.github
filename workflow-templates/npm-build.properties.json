@@ -1,0 +1,7 @@
+{
+  "name": "CI · npm-build",
+  "description": "Node 22 mit package-lock.json, npm test und npm run build. Nur für Projekte mit beiden Skripten.",
+  "filePatterns": [
+    "^package-lock[.]json$"
+  ]
+}

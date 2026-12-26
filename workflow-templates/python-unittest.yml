@@ -1,0 +1,34 @@
+name: CI
+on:
+  pull_request:
+    branches: [$default-branch]
+  push:
+    branches: [$default-branch]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  verify:
+    name: quality-gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Run standard library tests
+        run: |
+          python3 - <<'PYTHON'
+          import unittest
+          tests = unittest.defaultTestLoader.discover("tests")
+          if tests.countTestCases() == 0:
+              raise SystemExit("No tests found")
+          result = unittest.TextTestRunner(verbosity=2).run(tests)
+          raise SystemExit(0 if result.wasSuccessful() and len(result.skipped) < result.testsRun else 1)
+          PYTHON
