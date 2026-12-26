@@ -1,0 +1,7 @@
+{
+  "name": "CI · python-unittest",
+  "description": "Python ohne externe Pakete. Erwartet unittest-Tests im Ordner tests.",
+  "filePatterns": [
+    "^pyproject[.]toml$"
+  ]
+}
